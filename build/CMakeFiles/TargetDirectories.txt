@@ -1,0 +1,3 @@
+/home/ubuntu/compiler-project/build/CMakeFiles/compiler.dir
+/home/ubuntu/compiler-project/build/CMakeFiles/edit_cache.dir
+/home/ubuntu/compiler-project/build/CMakeFiles/rebuild_cache.dir
