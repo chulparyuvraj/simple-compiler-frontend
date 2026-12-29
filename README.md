@@ -58,6 +58,15 @@ compiler-project/
    ./compiler
    ```
 
+### Running Tests
+
+Build and run the parser regression tests with CTest:
+```bash
+cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
 ## Example Usage
 
 The current test driver in `src/main.cpp` processes the following code:

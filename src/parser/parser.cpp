@@ -1,5 +1,6 @@
 #include "../../include/parser.h"
 #include <iostream>
+#include <stdexcept>
 
 Parser::Parser(const std::vector<Token>& tokens) : tokens(tokens), pos(0) {}
 
@@ -33,7 +34,10 @@ std::unique_ptr<ASTNode> Parser::statement() {
     if (peek().type == TokenType::IF) return ifStmt();
     if (peek().type == TokenType::PRINT) return printStmt();
     if (peek().type == TokenType::IDENTIFIER) return assignment();
-    return nullptr;
+    const Token token = peek();
+    throw std::runtime_error("Unexpected token '" + token.value + "' at line " +
+                             std::to_string(token.line) + ", column " +
+                             std::to_string(token.column));
 }
 
 std::unique_ptr<ASTNode> Parser::varDecl() {
@@ -64,6 +68,9 @@ std::unique_ptr<ASTNode> Parser::ifStmt() {
     match(TokenType::RPAREN);
     match(TokenType::LBRACE);
     while (peek().type != TokenType::RBRACE) {
+        if (peek().type == TokenType::END_OF_FILE) {
+            throw std::runtime_error("Unterminated if statement: expected '}' before end of input");
+        }
         node->children.push_back(statement());
     }
     match(TokenType::RBRACE);
@@ -115,7 +122,9 @@ std::unique_ptr<ASTNode> Parser::primary() {
         match(TokenType::RPAREN);
         return node;
     }
-    return nullptr;
+    throw std::runtime_error("Unexpected token '" + t.value + "' at line " +
+                             std::to_string(t.line) + ", column " +
+                             std::to_string(t.column) + " in expression");
 }
 
 std::unique_ptr<ASTNode> Parser::parse() {

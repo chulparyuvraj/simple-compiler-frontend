@@ -1,4 +1,5 @@
 #include <iostream>
+#include <exception>
 #include <string>
 #include <vector>
 #include "../include/lexer.h"
@@ -24,10 +25,14 @@ int main() {
     }
 
     Parser parser(tokens);
-    auto ast = parser.parse();
-
-    std::cout << "\nAST:" << std::endl;
-    printAST(ast.get());
+    try {
+        auto ast = parser.parse();
+        std::cout << "\nAST:" << std::endl;
+        printAST(ast.get());
+    } catch (const std::exception& error) {
+        std::cerr << "Parse error: " << error.what() << std::endl;
+        return 1;
+    }
 
     return 0;
 }
