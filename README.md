@@ -9,7 +9,7 @@ A lightweight compiler front-end implemented in C++ to demonstrate the core prin
 - **Language Subset:** Supports a C-like syntax including:
   - Variable declarations (`int x = 10;`)
   - Assignments (`x = 20;`)
-  - Basic arithmetic (`+`, `-`, `*`, `/`)
+  - Basic arithmetic (`+`, `-`, `*`, `/`), including unary negation
   - Control flow (`if` statements)
   - Output statements (`print`)
 

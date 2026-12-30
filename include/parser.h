@@ -15,7 +15,8 @@ enum class ASTNodeType {
     EXPR,
     BINARY_EXPR,
     LITERAL,
-    VARIABLE
+    VARIABLE,
+    UNARY_EXPR
 };
 
 struct ASTNode {
@@ -49,6 +50,7 @@ private:
     std::unique_ptr<ASTNode> equality();
     std::unique_ptr<ASTNode> addition();
     std::unique_ptr<ASTNode> multiplication();
+    std::unique_ptr<ASTNode> unary();
     std::unique_ptr<ASTNode> primary();
 };
 

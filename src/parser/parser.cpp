@@ -102,15 +102,24 @@ std::unique_ptr<ASTNode> Parser::addition() {
 }
 
 std::unique_ptr<ASTNode> Parser::multiplication() {
-    auto node = primary();
+    auto node = unary();
     while (peek().type == TokenType::MULTIPLY || peek().type == TokenType::DIVIDE) {
         Token op = advance();
         auto newNode = std::make_unique<ASTNode>(ASTNodeType::BINARY_EXPR, op.value);
         newNode->children.push_back(std::move(node));
-        newNode->children.push_back(primary());
+        newNode->children.push_back(unary());
         node = std::move(newNode);
     }
     return node;
+}
+
+std::unique_ptr<ASTNode> Parser::unary() {
+    if (match(TokenType::MINUS)) {
+        auto node = std::make_unique<ASTNode>(ASTNodeType::UNARY_EXPR, "-");
+        node->children.push_back(unary());
+        return node;
+    }
+    return primary();
 }
 
 std::unique_ptr<ASTNode> Parser::primary() {

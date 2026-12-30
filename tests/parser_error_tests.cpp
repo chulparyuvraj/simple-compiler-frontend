@@ -17,6 +17,29 @@ bool parseFailsWith(const std::string& source, const std::string& expected) {
     return false;
 }
 
+bool parsesNegativeOperands() {
+    Lexer lexer("print -3 * 2; print 1 * -2;");
+    Parser parser(lexer.tokenize());
+    auto program = parser.parse();
+
+    if (program->children.size() != 2) return false;
+    for (std::size_t i = 0; i < program->children.size(); ++i) {
+        const auto& statement = program->children[i];
+        if (statement->type != ASTNodeType::PRINT_STMT || statement->children.size() != 1) return false;
+        const ASTNode* product = statement->children[0].get();
+        if (product->type != ASTNodeType::BINARY_EXPR || product->value != "*" || product->children.size() != 2) return false;
+
+        const std::size_t negativeIndex = i == 0 ? 0 : 1;
+        const ASTNode* negative = product->children[negativeIndex].get();
+        const ASTNode* other = product->children[1 - negativeIndex].get();
+        if (negative->type != ASTNodeType::UNARY_EXPR || negative->value != "-" || negative->children.size() != 1) return false;
+        if (negative->children[0]->type != ASTNodeType::LITERAL ||
+            negative->children[0]->value != (i == 0 ? "3" : "2")) return false;
+        if (other->type != ASTNodeType::LITERAL || other->value != (i == 0 ? "2" : "1")) return false;
+    }
+    return true;
+}
+
 int main() {
     if (!parseFailsWith("int x = 1; @", "Unexpected token '@'")) {
         std::cerr << "Invalid statement token was not reported\n";
@@ -30,6 +53,11 @@ int main() {
 
     if (!parseFailsWith("if (x) { print x;", "expected '}' before end of input")) {
         std::cerr << "Unterminated if block was not reported\n";
+        return 1;
+    }
+
+    if (!parsesNegativeOperands()) {
+        std::cerr << "Unary negation was not parsed with multiplication precedence\n";
         return 1;
     }
 
