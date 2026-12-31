@@ -10,6 +10,7 @@ A lightweight compiler front-end implemented in C++ to demonstrate the core prin
   - Variable declarations (`int x = 10;`)
   - Assignments (`x = 20;`)
   - Basic arithmetic (`+`, `-`, `*`, `/`), including unary negation
+  - Comparisons (`<`, `<=`, `>`, `>=`, `==`, `!=`), with arithmetic precedence
   - Control flow (`if` statements)
   - Output statements (`print`)
 

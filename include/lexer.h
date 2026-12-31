@@ -21,7 +21,13 @@ enum class TokenType {
     PRINT,
     INT,
     END_OF_FILE,
-    UNKNOWN
+    UNKNOWN,
+    EQUAL_EQUAL,
+    NOT_EQUAL,
+    LESS,
+    LESS_EQUAL,
+    GREATER,
+    GREATER_EQUAL
 };
 
 struct Token {

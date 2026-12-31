@@ -69,7 +69,30 @@ Token Lexer::nextToken() {
         case '-': return {TokenType::MINUS, "-", line, startColumn};
         case '*': return {TokenType::MULTIPLY, "*", line, startColumn};
         case '/': return {TokenType::DIVIDE, "/", line, startColumn};
-        case '=': return {TokenType::ASSIGN, "=", line, startColumn};
+        case '=':
+            if (peek() == '=') {
+                advance();
+                return {TokenType::EQUAL_EQUAL, "==", line, startColumn};
+            }
+            return {TokenType::ASSIGN, "=", line, startColumn};
+        case '!':
+            if (peek() == '=') {
+                advance();
+                return {TokenType::NOT_EQUAL, "!=", line, startColumn};
+            }
+            return {TokenType::UNKNOWN, "!", line, startColumn};
+        case '<':
+            if (peek() == '=') {
+                advance();
+                return {TokenType::LESS_EQUAL, "<=", line, startColumn};
+            }
+            return {TokenType::LESS, "<", line, startColumn};
+        case '>':
+            if (peek() == '=') {
+                advance();
+                return {TokenType::GREATER_EQUAL, ">=", line, startColumn};
+            }
+            return {TokenType::GREATER, ">", line, startColumn};
         case ';': return {TokenType::SEMICOLON, ";", line, startColumn};
         case '(': return {TokenType::LPAREN, "(", line, startColumn};
         case ')': return {TokenType::RPAREN, ")", line, startColumn};

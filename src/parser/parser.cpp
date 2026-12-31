@@ -86,7 +86,32 @@ std::unique_ptr<ASTNode> Parser::printStmt() {
 }
 
 std::unique_ptr<ASTNode> Parser::expression() {
-    return addition();
+    return equality();
+}
+
+std::unique_ptr<ASTNode> Parser::equality() {
+    auto node = comparison();
+    while (peek().type == TokenType::EQUAL_EQUAL || peek().type == TokenType::NOT_EQUAL) {
+        Token op = advance();
+        auto newNode = std::make_unique<ASTNode>(ASTNodeType::BINARY_EXPR, op.value);
+        newNode->children.push_back(std::move(node));
+        newNode->children.push_back(comparison());
+        node = std::move(newNode);
+    }
+    return node;
+}
+
+std::unique_ptr<ASTNode> Parser::comparison() {
+    auto node = addition();
+    while (peek().type == TokenType::LESS || peek().type == TokenType::LESS_EQUAL ||
+           peek().type == TokenType::GREATER || peek().type == TokenType::GREATER_EQUAL) {
+        Token op = advance();
+        auto newNode = std::make_unique<ASTNode>(ASTNodeType::BINARY_EXPR, op.value);
+        newNode->children.push_back(std::move(node));
+        newNode->children.push_back(addition());
+        node = std::move(newNode);
+    }
+    return node;
 }
 
 std::unique_ptr<ASTNode> Parser::addition() {

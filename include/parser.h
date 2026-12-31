@@ -48,6 +48,7 @@ private:
     std::unique_ptr<ASTNode> printStmt();
     std::unique_ptr<ASTNode> expression();
     std::unique_ptr<ASTNode> equality();
+    std::unique_ptr<ASTNode> comparison();
     std::unique_ptr<ASTNode> addition();
     std::unique_ptr<ASTNode> multiplication();
     std::unique_ptr<ASTNode> unary();
